@@ -1,0 +1,12 @@
+rules_version = '2';
+// Vorlage – der echte Raum-Code steht nur in der Firebase-Konsole, nicht im Repo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{room}/{rest=**} {
+      allow read, write: if room == 'RAUMCODE' && request.time < timestamp.date(2027, 1, 8);
+    }
+    match /rooms/{room} {
+      allow read, write: if room == 'RAUMCODE' && request.time < timestamp.date(2027, 1, 8);
+    }
+  }
+}
