@@ -51,6 +51,14 @@ async function firebaseStore(room) {
       const ref = fs.doc(db, "rooms", room, col, id);
       return fs.setDoc(ref, nest(patch, conv), { merge: true });
     },
+    // Alles löschen: Spielstand, Anmeldungen, Antworten
+    async reset() {
+      for (const col of ["players", "answers", "quiz"]) {
+        const snap = await fs.getDocs(fs.collection(db, "rooms", room, col));
+        await Promise.all(snap.docs.map((d) => fs.deleteDoc(d.ref)));
+      }
+      await fs.setDoc(stateRef, { room });
+    },
   };
 }
 
@@ -117,5 +125,6 @@ function localStore(room) {
       merge(doc, nest(patch));
       write(all);
     },
+    async reset() { write({}); },
   };
 }

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0F2E">
+<title>Silvesterparty 2026/27 – Countdown</title>
+<meta property="og:title" content="Silvesterparty 2026/27 bei Annika & Micha">
+<meta property="og:description" content="Der Countdown läuft!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{--night:#0B0F2E;--card:#16204F;--line:#2D3768;--ink:#F3EEDF;--mute:#A9B3D9;--dim:#6B739E;--gold:#E9C46A;--pink:#FF4D8D;--teal:#5EE6D0;--violet:#A78BFA;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--night);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;pointer-events:none}#sky svg{width:100%;height:100%}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:3}
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(14px,3vh,28px);padding:calc(40px + env(safe-area-inset-top)) 18px 40px}
+.kicker{color:var(--gold);font-weight:500;font-size:clamp(16px,2.2vw,24px)}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:800;line-height:1.02;margin:0;font-size:clamp(40px,6.5vw,84px);text-wrap:balance}
+.years{display:flex;align-items:baseline;justify-content:center;gap:clamp(10px,2vw,24px);font-family:"Playfair Display",serif;font-weight:800}
+.years .o{color:var(--dim);font-size:clamp(34px,6vw,72px)}.years .n{color:var(--gold);font-size:clamp(52px,10vw,120px)}
+.years .a{color:var(--gold);font-size:clamp(28px,4vw,48px)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);width:min(820px,100%)}
+.u{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2.4vw,24px) 6px}
+.u b{display:block;font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(38px,9vw,96px);line-height:1;font-variant-numeric:tabular-nums}
+.u span{color:var(--mute);font-size:clamp(13px,1.6vw,18px)}
+.u:nth-child(1){border-top:4px solid var(--pink)}.u:nth-child(2){border-top:4px solid var(--gold)}.u:nth-child(3){border-top:4px solid var(--teal)}.u:nth-child(4){border-top:4px solid var(--violet)}
+.lab{font-size:clamp(17px,2.2vw,24px)}
+.lab b{color:var(--gold)}
+.msg{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(48px,11vw,130px);color:var(--gold);line-height:1}
+.foot{color:var(--mute);font-size:15px;max-width:560px}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+  <span class="kicker">Silvesterparty 2026/27</span>
+  <h1>bei Annika &amp; Micha</h1>
+  <div class="years" aria-label="2026 wird 2027"><span class="o">2026</span><span class="a">→</span><span class="n">2027</span></div>
+  <p class="lab" id="lab">Noch bis zur Party</p>
+  <div class="cd" id="cd" role="timer" aria-live="off">
+    <div class="u"><b id="d">–</b><span>Tage</span></div>
+    <div class="u"><b id="h">–</b><span>Stunden</span></div>
+    <div class="u"><b id="m">–</b><span>Minuten</span></div>
+    <div class="u"><b id="s">–</b><span>Sekunden</span></div>
+  </div>
+  <p class="foot">31. Dezember 2026 · ab 18 Uhr · Spiele, Teams, Dinner for One und um Mitternacht die große Aufdeckung.</p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+  const PARTY = new Date(2026, 11, 31, 18, 0, 0), MID = new Date(2027, 0, 1, 0, 0, 0);
+  const C = ["#E9C46A", "#FF4D8D", "#5EE6D0", "#A78BFA"];
+  const burst = (cx, cy, r, c, n, op) => { let s = `<g stroke="${c}" stroke-width="1.6" stroke-linecap="round" fill="${c}" opacity="${op}">`; for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n + .15, r1 = r * (i % 2 ? .85 : 1); s += `<line x1="${(cx + r * .22 * Math.cos(a)).toFixed(0)}" y1="${(cy + r * .22 * Math.sin(a)).toFixed(0)}" x2="${(cx + r1 * Math.cos(a)).toFixed(0)}" y2="${(cy + r1 * Math.sin(a)).toFixed(0)}"/><circle cx="${(cx + (r1 + r * .1) * Math.cos(a)).toFixed(0)}" cy="${(cy + (r1 + r * .1) * Math.sin(a)).toFixed(0)}" r="2" stroke="none"/>`; } return s + `<circle cx="${cx}" cy="${cy}" r="3" fill="#F3EEDF" stroke="none"/></g>`; };
+  let st = ""; for (let i = 0; i < 90; i++) st += `<circle cx="${(Math.random() * 1600).toFixed(0)}" cy="${(Math.random() * 1000).toFixed(0)}" r="${[1, 1.3, 1.8][i % 3]}" fill="#DCE3F5" opacity="${(.25 + Math.random() * .5).toFixed(2)}"/>`;
+  document.getElementById("sky").innerHTML = `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${st}${burst(220, 150, 110, C[0], 18, .55)}${burst(1380, 160, 120, C[1], 18, .55)}${burst(420, 70, 40, C[2], 12, .45)}${burst(1170, 60, 46, C[3], 12, .45)}${burst(100, 560, 46, C[1], 12, .35)}${burst(1520, 600, 50, C[0], 12, .35)}${burst(800, 40, 26, C[0], 10, .4)}</svg>`;
+
+  const c = document.getElementById("fx"), x = c.getContext("2d"); let parts = [], until = 0, run = false, dpr = 1;
+  const size = () => { dpr = devicePixelRatio || 1; c.width = innerWidth * dpr; c.height = innerHeight * dpr; }; addEventListener("resize", size); size();
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pop = () => { const cx = c.width * (.1 + Math.random() * .8), cy = c.height * (.1 + Math.random() * .35), col = C[Math.floor(Math.random() * 4)]; for (let i = 0; i < 64; i++) { const a = 2 * Math.PI * i / 64, sp = (1.8 + Math.random() * 2.6) * dpr; parts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, l: 1, c: col }); } };
+  const loop = () => { x.clearRect(0, 0, c.width, c.height); if (Date.now() < until && Math.random() < .06) pop(); for (const p of parts) { p.x += p.vx; p.y += p.vy; p.vy += .045 * dpr; p.vx *= .985; p.vy *= .985; p.l -= .011; x.globalAlpha = Math.max(0, p.l); x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 2.2 * dpr, 0, 7); x.fill(); } parts = parts.filter(p => p.l > 0); if (parts.length || Date.now() < until) requestAnimationFrame(loop); else { run = false; x.clearRect(0, 0, c.width, c.height); } };
+  const fx = (ms) => { if (calm) return; until = Date.now() + ms; pop(); if (!run) { run = true; requestAnimationFrame(loop); } };
+  // ab und zu eine Rakete, auch vor der Party
+  if (!calm) setInterval(() => { if (!run) { pop(); run = true; requestAnimationFrame(loop); } }, 7000);
+  setTimeout(() => fx(1500), 600);
+
+  const $ = (id) => document.getElementById(id), pad = (n) => String(n).padStart(2, "0");
+  let boomed = false;
+  const tick = () => {
+    const now = Date.now();
+    let tgt = PARTY.getTime(), lab = "Noch bis zur Party";
+    if (now >= tgt) { tgt = MID.getTime(); lab = "Die Party läuft! Noch bis <b>Mitternacht</b>"; }
+    const diff = tgt - now;
+    if (now >= MID.getTime()) {
+      if (!boomed) { boomed = true; $("lab").innerHTML = ""; $("cd").outerHTML = `<div class="msg" id="cd">Prosit Neujahr!</div>`; fx(15000); }
+      return;
+    }
+    $("lab").innerHTML = lab;
+    let s = Math.max(0, Math.ceil(diff / 1000));
+    $("d").textContent = Math.floor(s / 86400); s %= 86400;
+    $("h").textContent = pad(Math.floor(s / 3600)); $("m").textContent = pad(Math.floor(s % 3600 / 60)); $("s").textContent = pad(s % 60);
+  };
+  tick(); setInterval(tick, 250);
+}
+</script>
+</body>
+</html>

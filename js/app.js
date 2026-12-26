@@ -312,6 +312,7 @@ function tabUhr() {
   <p class="small mute">Um 20:00 Uhr ist in Pakistan Mitternacht – Zeit für den Kinder-Countdown.</p>
   ${isHost() ? `<div class="host"><span class="kicker">Fernseher</span><p class="small mute" style="margin:0">Öffne auf dem Fernseher oder Laptop diesen Link:</p><code style="overflow-wrap:anywhere;color:var(--gold)">${esc(tvLink())}</code><span class="small mute">Was zeigt der Fernseher?</span>
   <div class="grid2">${[["auto", "Automatisch"], ["countdown", "Countdown"], ["punkte", "Spielstand"], ["spiel", "Aktuelles Spiel"], ["aufdeckung", "Aufdeckung"], ["sieger", "Siegerehrung"]].map(([k, v]) => `<button class="btn ${(S.tv || "auto") === k ? "gold" : "ghost"}" style="min-height:44px;font-size:15px" data-a="tv" data-k="${k}">${v}</button>`).join("")}</div></div>` : ""}
+  ${isHost() ? `<div class="host"><span class="kicker">Neustart</span><p class="small mute" style="margin:0">Löscht Teams, Punkte, Anmeldungen und alle Antworten – zum Beispiel nach dem Testen. Alle landen wieder in der Anmeldung.</p><button class="btn ghost" data-a="reset">Alles zurücksetzen</button></div>` : ""}
   <button class="btn ghost" data-a="logout">Namen wechseln (${esc(ME)})</button>`;
 }
 function tvLink() { const u = new URL(location.href); u.search = ""; u.searchParams.set("r", ROOM); if (DEMO) u.searchParams.set("demo", "1"); u.searchParams.set("tv", "1"); return u.toString(); }
@@ -474,6 +475,7 @@ const ACT = {
   "rev-nav"(el) { const n = slides().length; save({ "reveal.i": Math.max(0, Math.min(n - 1, (S.reveal?.i || 0) + +el.dataset.d)), "reveal.show": false }); },
   clock(el) { L.clock = el.dataset.m; if (L.clock === "test") L.testEnd = Date.now() + 10500; audio(); L.tab = "uhr"; render(); },
   tv(el) { save({ tv: el.dataset.k }); },
+  reset() { ask("Wirklich alles zurücksetzen? Teams, Punkte und alle Antworten werden gelöscht.", "Zurücksetzen", async () => { try { await store.reset(); L.step = 0; L.editing = false; L.tab = "ablauf"; lsSet("tab", "ablauf"); await store.put("players", ME, { at: Date.now() }); toast("Alles zurückgesetzt"); } catch (e) { fail(e); } }); },
 };
 function saveText() { const ta = document.getElementById("ans"); if (!ta) return; const q = TQ[L.step - VQ.length]; if (q) put("answers", ME, { ["texts." + q.id]: ta.value.trim() }); }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; audio(); ACT[b.dataset.a]?.(b); });
@@ -492,7 +494,7 @@ if (ROOM) {
     let first = true;
     const to = setTimeout(() => { if (!READY) { ERR = "Die Datenbank antwortet nicht. Internet prüfen – oder die Firestore-Regeln sind noch nicht eingetragen."; render(); } }, 12000);
     st.onState((d) => { S = d || {}; if (first) { first = false; READY = true; clearTimeout(to); } render(); });
-    st.onCol("players", (d) => { PLAYERS = d; render(); });
+    st.onCol("players", (d) => { PLAYERS = d; if (ME && !TV && READY && !d[ME] && !L.rejoin) { L.rejoin = 1; st.put("players", ME, { at: Date.now() }).catch(() => {}).finally(() => setTimeout(() => (L.rejoin = 0), 3000)); } render(); });
     st.onCol("answers", (d) => { ANSWERS = d; if (!TV && ME && L.tab === "geheim" && document.activeElement?.tagName === "TEXTAREA") return; render(); });
     st.onCol("quiz", (d) => { QUIZ = d; render(); });
     if (ME) st.put("players", ME, { at: Date.now() }).catch(() => {});
