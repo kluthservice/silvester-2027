@@ -26,14 +26,14 @@ export const TEAMS = [
 
 // ---------- Ablauf ----------
 export const PLAN = [
-  { t: "18:00", h: "Ankommen & Teams auslosen", d: "Anstoßen, jeder meldet sich am Handy an. Dann lost die App die Teams aus." },
-  { t: "18:30", h: "Vorspeise", d: "Ganz in Ruhe." },
-  { t: "19:00", h: "Hauptgang: Gulasch", d: "Guten Appetit!" },
-  { t: "19:45", h: "Minute to Win It", d: "Ein-Minuten-Challenges, mit Kinderrunden.", game: "mtwi" },
-  { t: "20:00", h: "Kinder-Countdown", d: "In Pakistan ist jetzt Mitternacht: Kindersekt, Wunderkerzen, Knallbonbons.", clock: "kinder" },
-  { t: "20:15", h: "Activity für alle", d: "Erklären, zeichnen, vorspielen – Groß und Klein gemischt.", game: "activity" },
-  { t: "21:00", h: "Nachspeise", d: "Süßes Päuschen." },
-  { t: "21:30", h: "Dinner for One", d: "18 Minuten Kult. Gut aufpassen – gleich gibt’s Fragen!" },
+  { t: "18:00", h: "Ankommen, Willkommen & Anstoßen", d: "Kurze Begrüßung, Sekt und Kinderpunsch." },
+  { t: "18:10", h: "Anmelden & Teams auslosen", d: "Jeder tippt am Handy auf seinen Namen, dann lost die App die Teams aus." },
+  { t: "18:20", h: "Vorspeise", d: "Ganz in Ruhe. Die geheimen Fragen können ab jetzt beantwortet werden." },
+  { t: "19:00", h: "Minute to Win It", d: "Ein-Minuten-Challenges mit Kinderrunden – währenddessen wird das Gulasch warm.", game: "mtwi" },
+  { t: "19:40", h: "Hauptgang: Gulasch", d: "Guten Appetit!" },
+  { t: "20:20", h: "Activity für alle", d: "Erklären, zeichnen, vorspielen – Groß und Klein gemischt.", game: "activity" },
+  { t: "21:15", h: "Nachspeise", d: "Süßes Päuschen." },
+  { t: "21:30", h: "Dinner for One", d: "Kult in Schwarz-Weiß. Gut aufpassen – gleich gibt’s Fragen!" },
   { t: "21:50", h: "Dinner-for-One-Quiz", d: "Jeder antwortet am eigenen Handy.", game: "quiz" },
   { t: "22:15", h: "Karaoke-Roulette", d: "Das Glücksrad wählt Sänger und Song.", game: "karaoke" },
   { t: "23:00", h: "Wachsgießen & Käseplatte", d: "Figuren gießen und deuten.", game: "wachs" },

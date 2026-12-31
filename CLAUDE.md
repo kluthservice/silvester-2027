@@ -11,6 +11,7 @@ Party-App für Silvester 2026/27 bei Annika & Micha. Spielleiter: Martin (`HOST`
 ## Festgelegt
 - Gäste: Paare Marc & Nadine, Patze & Nati, Micha & Annika (Gastgeber), Martin & Anne. Kinder: Tom 12, Niklas 12, Charlotte 12, Laura ca. 10, Pauline 8, Marlene 5.
 - 4 Zweierteams per Zufall: je ein Mann + eine Frau, nie das eigene Paar. Teams: Rakete (Pink), Wunderkerze (Gold), Knallbonbon (Türkis), Sternschnuppe (Violett).
+- Kein Kinder-Countdown (Kinder sind dafür zu groß). Zeitplan: Spiel zwischen Vorspeise und Gulasch.
 - Kinder nur punktuell: pro Kinderspiel wird jedem Team ein Kind zugelost, wer seltener dran war, kommt zuerst. Für Marlene Bild-Begriffe.
 - Jeder Erwachsene meldet sich am eigenen Handy per Namen an. Geheime Fragen (8 „Wer am ehesten“, 5 offene) werden ab 0:00 aufgedeckt. Dinner-for-One-Quiz mit Antworten am Handy, Punkte automatisch.
 - Punkte: MTWI-Sieger 3, Activity 1/Begriff, Quiz 1/richtige Antwort, Karaoke +2/−1, Wachsgießen 2, Wer bin ich 1, Aufdeckung 1/richtig geraten. Ein Joker pro Team verdoppelt ein Spiel.

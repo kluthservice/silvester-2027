@@ -307,9 +307,8 @@ function revealTab() {
 
 /* ---- Uhr ---- */
 function tabUhr() {
-  return `<div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[["mitternacht", "Mitternacht"], ["kinder", "Kinder 20:00"], ["test", "Test 10 s"]].map(([k, v]) => `<button class="btn ${L.clock === k ? "" : "ghost"}" style="min-height:44px;font-size:15px;padding:6px" data-a="clock" data-m="${k}">${v}</button>`).join("")}</div>
+  return `<div class="grid2" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[["mitternacht", "Mitternacht"], ["test", "Test 10 s"]].map(([k, v]) => `<button class="btn ${L.clock === k ? "" : "ghost"}" style="min-height:44px;font-size:15px;padding:6px" data-a="clock" data-m="${k}">${v}</button>`).join("")}</div>
   <div class="card center" style="padding:30px 10px"><p class="kicker" id="cdlab" style="margin:0 0 6px"></p><div class="big" id="cd" style="font-size:clamp(54px,17vw,92px)">–</div></div>
-  <p class="small mute">Um 20:00 Uhr ist in Pakistan Mitternacht – Zeit für den Kinder-Countdown.</p>
   ${isHost() ? `<div class="host"><span class="kicker">Fernseher</span><p class="small mute" style="margin:0">Öffne auf dem Fernseher oder Laptop diesen Link:</p><code style="overflow-wrap:anywhere;color:var(--gold)">${esc(tvLink())}</code><span class="small mute">Was zeigt der Fernseher?</span>
   <div class="grid2">${[["auto", "Automatisch"], ["countdown", "Countdown"], ["punkte", "Spielstand"], ["spiel", "Aktuelles Spiel"], ["aufdeckung", "Aufdeckung"], ["sieger", "Siegerehrung"]].map(([k, v]) => `<button class="btn ${(S.tv || "auto") === k ? "gold" : "ghost"}" style="min-height:44px;font-size:15px" data-a="tv" data-k="${k}">${v}</button>`).join("")}</div></div>` : ""}
   ${isHost() ? `<div class="host"><span class="kicker">Neustart</span><p class="small mute" style="margin:0">Löscht Teams, Punkte, Anmeldungen und alle Antworten – zum Beispiel nach dem Testen. Alle landen wieder in der Anmeldung.</p><button class="btn ghost" data-a="reset">Alles zurücksetzen</button></div>` : ""}
